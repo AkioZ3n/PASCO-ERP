@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-arabic: "IBM Plex Sans Arabic", system-ui, sans-serif;
+
+  /* PASCO Brand Palette */
+  --color-pasco-red: #B3121F;
+  --color-pasco-bright: #E11D2A;
+  --color-pasco-dark: #7A0A12;
+  --color-pasco-soft: #FEF2F2;
+
+  /* Charcoal Chrome */
+  --color-charcoal-950: #141417;
+  --color-charcoal-900: #1C1C1F;
+  --color-charcoal-800: #27272A;
+  --color-charcoal-700: #3F3F46;
+  --color-charcoal-600: #52525B;
+
+  /* Neutral Canvas & Borders */
+  --color-canvas: #F4F4F5;
+  --color-hairline: #E4E4E7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F4F4F5;
+    color: #18181B;
+    font-size: 14px;
+    font-feature-settings: "cv02", "cv03", "cv04", "zero" 0;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .num, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1, "zero" 0;
+  }
+
+  /* Clean open-zero tabular figures for amounts and printed documents (no slashed zeros, no strike) */
+  .amount-num {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1, "zero" 0, "ss01" 0;
+    text-decoration: none !important;
+  }
+
+  .font-arabic {
+    font-family: var(--font-arabic);
+  }
+
+  /* PASCO red focus rings for keyboard accessibility */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #B3121F;
+    outline-offset: 1px;
+  }
+}
+
+.pasco-gradient-bar {
+  background: linear-gradient(90deg, #E11D2A 0%, #B3121F 55%, #7A0A12 100%);
+}
+
+/* Guarantee printed sheets use clean open-zero Inter without slashed zeros or accidental strike-through */
+.print-sheet,
+.print-sheet table,
+.print-sheet td,
+.print-sheet th {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-feature-settings: "tnum" 1, "lnum" 1, "zero" 0;
+  text-decoration: none;
+}
+
+/* Custom sleek scrollbars for dense enterprise tables & Kanban */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D4D4D8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A1A1AA;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Dedicated A4 Letterhead Print Isolation */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm;
+  }
+
+  html, body {
+    background: #FFFFFF !important;
+    color: #18181B !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-root {
+    position: static !important;
+    inset: auto !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 277mm !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

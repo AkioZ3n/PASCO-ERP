@@ -1,0 +1,8 @@
+{
+  "name": "PASCO ERP",
+  "description": "Unified operational ERP for PASCO International Trading W.L.L. (CR 194097, Qatar) across five divisions with CRM, credit control, procurement, inventory, Qatar payroll/WPS, bilingual EN/AR print formats, and TallyPrime exports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
